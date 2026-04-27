@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chris Kitchen</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #111;
+  color: #fff;
+}
+
+/* HEADER */
+header {
+  background: black;
+  padding: 15px;
+  text-align: center;
+}
+
+header h1 {
+  color: orange;
+}
+
+nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+/* HERO */
+.hero {
+  background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092');
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+  padding: 120px 20px;
+}
+
+.hero h2 {
+  font-size: 40px;
+}
+
+.hero button {
+  padding: 12px 25px;
+  background: orange;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* MENU */
+.menu {
+  padding: 40px;
+  text-align: center;
+}
+
+.menu h2 {
+  color: orange;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #1c1c1c;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 10px;
+}
+
+.card p {
+  margin: 10px;
+}
+
+.card span {
+  color: orange;
+  font-weight: bold;
+}
+
+/* CONTACT */
+.contact {
+  background: #000;
+  padding: 40px;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  padding: 10px;
+  background: black;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h1>🍽️ Chris Kitchen</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<a href="https://wa.me/2349014577508" style="position:fixed;bottom:20px;right:20px;background:green;color:white;padding:15px;border-radius:50%;">
+💬
+</a>
+<section class="hero">
+  <h2>Hot 🔥 Fresh Delicious Meals</h2>
+  <p>Best food experience in town</p>
+  <button onclick="orderNow()">Order Now</button>
+</section>
+<script>
+function openOrder() {
+  document.getElementById("orderSection").style.display = "block";
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+function calculateTotal() {
+  let meal = parseInt(document.getElementById("meal").value);
+  let protein = parseInt(document.getElementById("protein").value);
+  let drink = parseInt(document.getElementById("drink").value);
+  let qty = parseInt(document.getElementById("qty").value);
+
+  let total = (meal + protein + drink) * qty;
+
+  document.getElementById("total").innerText = total;
+}
+
+function placeOrder() {
+  let total = document.getElementById("total").innerText;
+
+  if (total == 0) {
+    alert("Please calculate your total first!");
+    return;
+  }
+<section id="orderSection" style="display:none; padding:40px; background:#111; color:white;">
+  <h2>Customize Your Meal</h2>
+
+  <label>Choose Meal:</label>
+  <select id="meal">
+    <option value="2500">Jollof Rice - ₦2500</option>
+    <option value="3000">Fried Rice - ₦3000</option>
+    <option value="3500">Burger & Fries - ₦3500</option>
+    <option value="2000">Pepper Soup - ₦2000</option>
+  </select>
+
+  <br><br>
+
+  <label>Add Protein:</label>
+  <select id="protein">
+    <option value="0">None</option>
+    <option value="1500">Chicken - ₦1500</option>
+    <option value="2000">Turkey - ₦2000</option>
+    <option value="2500">Goat Meat - ₦2500</option>
+  </select>
+
+  <br><br>
+
+  <label>Add Drink:</label>
+  <select id="drink">
+    <option value="0">None</option>
+    <option value="500">Soft Drink - ₦500</option>
+    <option value="1000">Chapman - ₦1000</option>
+  </select>
+
+  <br><br>
+
+  <label>Quantity:</label>
+  <input type="number" id="qty" value="1" min="1">
+
+  <br><br>
+
+  <h3>Total Price: ₦<span id="total">0</span></h3>
+
+  <button onclick="calculateTotal()">Calculate Price</button>
+  <button onclick="placeOrder()">Place Order</button>
+</section>
+  let message = "Hello, I want to order food. Total price: ₦" + total;
+
+  window.open("https://wa.me/2349014577508?text=" + encodeURIComponent(message));
+}
+</script>
+<section id="menu" class="menu">
+  <h2>Our Menu</h2>
+
+  <div class="menu-grid">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d">
+      <h3>Jollof Rice</h3>
+      <p>Served with chicken</p>
+      <span>₦2,500</span>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1605478900424-ec2c5f3a68c5">
+      <h3>Fried Rice</h3>
+      <p>With grilled turkey</p>
+      <span>₦3,000</span>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+      <h3>Burger & Fries</h3>
+      <p>Classic combo</p>
+      <span>₦3,500</span>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1604908554165-9c9a47f2c4d9">
+      <h3>Pepper Soup</h3>
+      <p>Spicy goat meat</p>
+      <span>₦2,000</span>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1598514982841-9f0a7cfa1c7b">
+      <h3>Pizza</h3>
+      <p>Loaded cheese pizza</p>
+      <span>₦4,000</span>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1589308078054-832c9e2b4c7c">
+      <h3>Shawarma</h3>
+      <p>Beef or chicken wrap</p>
+      <span>₦2,500</span>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact Us</h2>
+  <p>📍 Abuja, Nigeria</p>
+  <p>📞 09014577508</p>
+  <button onclick="callNow()">Call Now</button>
+</section>
+
+<footer>
+  <p>© 2026 Chris Kitchen</p>
+</footer>
+
+<script>
+function orderNow() {
+  alert("Call 09014577508 to place your order!");
+}
+
+function callNow() {
+  window.location.href = "tel:09014577508";
+}
+</script>
+
+</body>
+</html>
